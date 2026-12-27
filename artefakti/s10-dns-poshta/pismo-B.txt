@@ -1,0 +1,28 @@
+# Писмо B, от пощата на проекта за scambaiting. Само заглавията, без тялото (Gmail, „Показване на оригинала“).
+# Скрит е адресът на получателя. Дългите подписи и антиспам полета са съкратени с [...].
+
+Delivered-To: [адресът на проекта]
+Received: by 2002:a05:6638:e041:20b0:621:ed7b:8456 with SMTP id ms1-n2csp12500148jab; Mon, 30 Nov 2026 02:32:49 -0800 (PST)
+X-Received: by 2002:a05:620a:45a2:b0:945:d1b3:f047 with SMTP id af79cd13be357-949ba9acb4amr5949087685a.37.1796034769215; Mon, 30 Nov 2026 02:32:49 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796034769; cv=none; d=google.com; s=arc-20260327; b=[...]
+Return-Path: <Ms.Barbara.Balke@secretary.net>
+Received: from mout.mail.com (mout.mail.com. [74.208.4.201]) by mx.google.com with ESMTPS id af79cd13be357-949bb485568si3561514685a.397.2026.11.30.02.32.49 for <[адресът на проекта]> (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256); Mon, 30 Nov 2026 02:32:49 -0800 (PST)
+Received-SPF: pass (google.com: domain of ms.barbara.balke@secretary.net designates 74.208.4.201 as permitted sender) client-ip=74.208.4.201;
+Authentication-Results: mx.google.com;
+ dkim=pass header.i=@secretary.net header.s=s1089575 header.b=BLKiRoCY;
+ spf=pass (google.com: domain of ms.barbara.balke@secretary.net designates 74.208.4.201 as permitted sender) smtp.mailfrom=Ms.Barbara.Balke@secretary.net;
+ dmarc=pass (p=QUARANTINE sp=QUARANTINE dis=NONE) header.from=secretary.net
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=secretary.net; s=s1089575; t=1796034768; x=1796639568; i=ms.barbara.balke@secretary.net; bh=qOaBHzjiI3Ao+p7y13eLLwQMF5bBEaqBPjGip5Ih9tw=; h=X-UI-Sender-Class:MIME-Version:Message-ID:From:To:Subject:Content-Type:Date:Content-Transfer-Encoding:[...]; b=BLKiRoCY[...]
+X-UI-Sender-Class: f2cb72be-343f-493d-8ec3-b1efb8d6185a
+Received: from [102.64.152.228] ([102.64.152.228]) by trinity-msg-rest-gmx-mailcom-live-5cb4cc4d9f-x5sm9 (via HTTP); Mon, 30 Nov 2026 10:32:44 +0000
+MIME-Version: 1.0
+Message-ID: <trinity-f39c8ac9-ade4-4ad4-b9bc-661c7a513446-1796034764541@trinity-msg-rest-gmx-mailcom-live-5cb4cc4d9f-x5sm9>
+From: Ms Barbara Balke <Ms.Barbara.Balke@secretary.net>
+To: [адресът на проекта]
+Subject: European Investment Bank
+Content-Type: text/html; charset=UTF-8
+Date: Mon, 30 Nov 2026 10:32:44 +0000
+Content-Transfer-Encoding: quoted-printable
+X-Provags-ID: [...]
+X-Spam-Flag: NO
+UI-OutboundReport: notjunk:1;[...]

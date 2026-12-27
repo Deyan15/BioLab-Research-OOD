@@ -1,0 +1,111 @@
+Sunday, December 27, 2026 5:51:43 PM
+PS> Resolve-DnsName micar21.com -Type MX -Server 1.1.1.1
+
+Name         : micar21.com
+Type         : MX
+NameExchange : mail.micar21.com
+Preference   : 20
+
+PS> Resolve-DnsName micar21.com -Type TXT -Server 1.1.1.1
+
+Name    : micar21.com
+Type    : TXT
+Strings : {google-site-verification=XiA7NzcBdHbKNS5vmrO29SwjoDhG9dCdA4Nwm9pSqiA}
+
+Name    : micar21.com
+Type    : TXT
+Strings : {v=spf1 a ip4:45.136.17.50 ~all}
+
+PS> Resolve-DnsName _dmarc.micar21.com -Type TXT -Server 1.1.1.1
+
+Name    : _dmarc.micar21.com
+Type    : TXT
+Strings : {v=DMARC1; p=quarantine; rua=mailto:info@micar21.com; ruf=mailto:info@micar21.com; fo=1}
+
+PS> Resolve-DnsName micar21.com -Type DS -Server 1.1.1.1
+
+Name : com
+Type : SOA
+
+PS> Resolve-DnsName _mta-sts.micar21.com -Type TXT -Server 1.1.1.1
+
+Name : micar21.com
+Type : SOA
+
+PS> Resolve-DnsName d2048-202308-00._domainkey.linkedin.com -Type TXT -Server 1.1.1.1
+
+Name    : d2048-202308-00._domainkey.linkedin.com
+Type    : TXT
+Strings : {v=DKIM1; k=rsa; p=MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA1GJTvjGuBM9XQYcelcFA0irH7DOmvOXMTf2qGo03+xeJyGwnl0hEn1WOHAVogNXHXg3xpXGX11lDEMK0mnesF7I690H4vRTtYe4yvLTFHN9zokkBI3RlkKJ3EMS5D44pYGl02qAcbWszHSFoZsVzqrNwKGeIsBA+ctoJqBUfOt339Cz+BtFMFxmdS5bQkD7Dd, l4vcczLfajkI/RAcR3e+v4h8vTxJb/sW1y2zM2gM5RwWbmWInLep2tLcnQFWKyyHe4/SrB64WliQ/M/QBhWA9Z3GJy+lKIUNn2xcT/oPyqJ+mG92A8lB9t3aGVkvpZIko0E1M4cCX7esfvqIIV4wwIDAQAB}
+
+PS> Resolve-DnsName bounce.linkedin.com -Type TXT -Server 1.1.1.1
+
+Name    : bounce.linkedin.com
+Type    : TXT
+Strings : {v=spf1 redirect=_spf.linkedin.com}
+
+PS> Resolve-DnsName _spf.linkedin.com -Type TXT -Server 1.1.1.1
+
+Name    : _spf.linkedin.com
+Type    : TXT
+Strings : {v=spf1 ip4:108.174.3.0/24 ip4:108.174.6.0/24 ip4:108.174.0.0/24 ip6:2620:109:c003:104::/64 ip6:2620:109:c006:104::/64 ip6:2620:119:50c0:207::/64 ~all}
+
+PS> Resolve-DnsName _dmarc.linkedin.com -Type TXT -Server 1.1.1.1
+
+Name    : _dmarc.linkedin.com
+Type    : TXT
+Strings : {v=DMARC1; p=reject; rua=mailto:d@rua.agari.com,mailto:yfy3q-9359@rua.dmarc.emailanalyst.com; ruf=mailto:d@ruf.agari.com}
+
+PS> Resolve-DnsName s1089575._domainkey.secretary.net -Type TXT -Server 1.1.1.1
+
+Name    : s1089575._domainkey.secretary.net
+Type    : TXT
+Strings : {v=DKIM1; p=MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAmNPLjSK773YenHie7TZxjvqdF1KhouKGg91F/5KMRG6B5w5PUXDhh0Ay5fbl7eu3i3gZ4lu2aRhR1WlkdGHDdaIUNd0vws/oGMox+3HZOmbxgln/YgnNJBswMdXfIv5mBX9DHg5qnEosDPVJKQBzbtvKRTrU/sXky3sMv3u7WusRLDJ0/l4iomikq05cbeZDoVs3vta0, MOXczoDxVJGYqSFnfEgEDKYi261ex0QgAQbZqd0TC9PBerP9tcL1kdygbzt4d3U8TJSaFHVpORTja5kdEr13bnBwLe7+VdZQjTRO++zHxudizPLi5NeHFFgbJhkBDWpGr9mUMwFgqom9ZQIDAQAB}
+
+PS> Resolve-DnsName secretary.net -Type TXT -Server 1.1.1.1
+
+Name    : secretary.net
+Type    : TXT
+Strings : {v=spf1 redirect=_spf.mail.com}
+
+PS> Resolve-DnsName _spf.mail.com -Type TXT -Server 1.1.1.1
+
+Name    : _spf.mail.com
+Type    : TXT
+Strings : {v=spf1 a:mout.mail.com a:mout-xforward.mail.com a:mout-bounce.mail.com a:mout-csbulk.1and1.com a:mout-cscorp.1and1.com include:_spf.zimpel.de ~all}
+
+PS> Resolve-DnsName _dmarc.secretary.net -Type TXT -Server 1.1.1.1
+
+Name    : _dmarc.secretary.net
+Type    : TXT
+Strings : {v=DMARC1; p=quarantine; rua=mailto:dmarcreport@mail.com}
+
+PS> Resolve-DnsName secretary.net -Type MX -Server 1.1.1.1
+
+Name         : secretary.net
+Type         : MX
+NameExchange : mx00.mail.com
+Preference   : 10
+
+Name         : secretary.net
+Type         : MX
+NameExchange : mx01.mail.com
+Preference   : 10
+
+PS> whois (RDAP) https://rdap.verisign.com/com/v1/domain/linkedin.com
+
+eventAction                  eventDate           
+-----------                  ---------           
+registration                 2002-11-02T15:38:11Z
+expiration                   2027-11-02T15:38:11Z
+last changed                 2026-10-01T12:40:41Z
+last update of RDAP database 2026-12-27T15:51:32Z
+
+PS> whois (RDAP) https://rdap.verisign.com/net/v1/domain/secretary.net
+
+eventAction                  eventDate           
+-----------                  ---------           
+registration                 1996-11-19T05:00:00Z
+expiration                   2027-11-18T05:00:00Z
+last changed                 2026-11-19T08:02:02Z
+last update of RDAP database 2026-12-27T15:51:32Z

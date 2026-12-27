@@ -1,0 +1,29 @@
+# Писмо A. Само заглавията, без тялото (Gmail, „Показване на оригинала“).
+# Скрити: моят адрес и личният линк за отписване. Дългите подписи са съкратени с [...].
+
+Delivered-To: [моят адрес]
+Received: by 2002:a05:6214:20e8:b0:924:9e81:e366 with SMTP id 8csp5596559qvk; Sat, 26 Dec 2026 22:39:18 -0800 (PST)
+X-Received: by 2002:a05:6871:29b:b0:514:dcd0:1623 with SMTP id 586e51a60fabf-51a786d73c6mr12831938fac.48.1798353558707; Sat, 26 Dec 2026 22:39:18 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798353558; cv=none; d=google.com; s=arc-20260327; b=[...]
+Return-Path: <s-50wu6y8mzj7pxcizzdjurvsgpv42asxhqiyqwblvrz9d03jv4p4j7ghc@bounce.linkedin.com>
+Received: from maile-de.linkedin.com (maile-de.linkedin.com. [108.174.6.205]) by mx.google.com with ESMTPS id 586e51a60fabf-52b3adae3aesi2579558fac.345.2026.12.26.22.39.18 for <[моят адрес]> (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256); Sat, 26 Dec 2026 22:39:18 -0800 (PST)
+Received-SPF: pass (google.com: domain of s-50wu6y8mzj7pxcizzdjurvsgpv42asxhqiyqwblvrz9d03jv4p4j7ghc@bounce.linkedin.com designates 108.174.6.205 as permitted sender) client-ip=108.174.6.205;
+Authentication-Results: mx.google.com;
+ dkim=pass header.i=@maile.linkedin.com header.s=d2048-202308-0e header.b=qcyd6tEv;
+ dkim=pass header.i=@linkedin.com header.s=d2048-202308-00 header.b=Agm8tfvq;
+ spf=pass (google.com: domain of s-50wu6y8mzj7pxcizzdjurvsgpv42asxhqiyqwblvrz9d03jv4p4j7ghc@bounce.linkedin.com designates 108.174.6.205 as permitted sender) smtp.mailfrom=s-50wu6y8mzj7pxcizzdjurvsgpv42asxhqiyqwblvrz9d03jv4p4j7ghc@bounce.linkedin.com;
+ dmarc=pass (p=REJECT sp=REJECT dis=NONE) header.from=linkedin.com
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=maile.linkedin.com; s=d2048-202308-0e; h=list-unsubscribe-post:list-unsubscribe:x-linkedin-fbl:x-linkedin-template:x-linkedin-class:to:content-type:mime-version:subject:message-id:from:date:from; bh=1TvbAMEadNMTsEYlLnzhQoNdWO+7ygNgZt9KkkoN1/Y=; b=qcyd6tEv[...]
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linkedin.com; s=d2048-202308-00; h=list-unsubscribe-post:list-unsubscribe:x-linkedin-fbl:x-linkedin-template:x-linkedin-class:to:content-type:mime-version:subject:message-id:from:date:from; bh=1TvbAMEadNMTsEYlLnzhQoNdWO+7ygNgZt9KkkoN1/Y=; b=Agm8tfvq[...]
+Date: Sun, 27 Dec 2026 06:39:18 +0000 (GMT)
+From: LinkedIn <notifications-noreply@linkedin.com>
+Message-ID: <1108898987.20561072.1798353558514@lva2-app64804.prod.linkedin.com>
+Subject: You appeared in 5 searches
+MIME-Version: 1.0
+Content-Type: multipart/alternative; boundary="----=_Part_20561070_160561737.1798353558513"
+To: [моят адрес]
+X-LinkedIn-Class: EMAIL-DEFAULT
+X-LinkedIn-Template: email_notification_single_search_appearance_01
+List-Unsubscribe: [личен линк, премахнат]
+List-Unsubscribe-Post: List-Unsubscribe=One-Click
+Feedback-ID: email_notification_single_search_appearance_01:linkedin

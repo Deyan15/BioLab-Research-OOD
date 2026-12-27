@@ -27,4 +27,5 @@
 - [Сесия 6 – SoA и процедура](artefakti/s06-soa-procedura/)
 - [Сесия 8 – Идентичност и достъп](artefakti/s08-dostap/)
 - [Сесия 9 – Сегментация и филтрация](artefakti/s09-segmentaciya/)
+- [Сесия 10 – DNS и електронна поща](artefakti/s10-dns-poshta/)
 - [Финал](final/)
