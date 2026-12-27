@@ -1,0 +1,12 @@
+ID;Изискване;Източник (сегмент, адрес);Цел (сегмент, адрес);Порт/протокол;Решение;Верига;R-ID;Проба
+P01;1;hq, plovdiv, troyan;gw 10.90.0.1 (NTP Server);123/udp;разреши;input;R-13;proba plovdiv 10.90.0.1 123 udp
+P02;2;hq 10.90.0.10 (Transfer Station);troyan 10.92.0.10 (Lab Server);9999/tcp;разреши;forward;R-01;proba hq@10.90.0.10 10.92.0.10 9999
+P03;2;hq, всички други адреси;troyan 10.92.0.10 (Lab Server);9999/tcp;забрани (по подразбиране) и логвай;forward;R-01;proba hq@10.90.0.30 10.92.0.10 9999
+P04;3;plovdiv 10.91.0.0/24;troyan 10.92.0.0/24;всички;забрани и логвай;forward;R-01;proba plovdiv 10.92.0.10 9999
+P05;3;troyan 10.92.0.0/24;plovdiv 10.91.0.0/24;всички;забрани и логвай;forward;R-08;proba troyan 10.91.0.20 22
+P06;4;troyan 10.92.0.0/24;всички сегменти и inet;всички;забрани и логвай;forward;R-08;proba troyan 203.0.113.80 443
+P07;4;troyan 10.92.0.10;hq 10.90.0.10 (Transfer Station);отговори по P02;разреши (established);forward;R-01;proba hq@10.90.0.10 10.92.0.10 9999
+P08;6;plovdiv 10.91.0.0/24;hq 10.90.0.30 (dashboard);443/tcp;забрани (по подразбиране) до Час 11;forward;R-02;proba plovdiv 10.90.0.30 443
+P09;5;всичко останало;всичко;всички;забрани (policy drop) и логвай;forward;R-09;dosag plovdiv
+P10;5;всички сегменти;gw, всичко без NTP;всички;забрани (policy drop) и логвай;input;R-09;proba plovdiv 10.90.0.1 22
+P11;-;MGMT (лаптопът);gw;22/tcp;разреши;input;R-09;ssh до gw след probvai

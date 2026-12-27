@@ -25,4 +25,6 @@
 - [Сесия 4 – Оценка на риска](artefakti/s04-risk/)
 - [Сесия 5 – Политика за сегментация](artefakti/s05-politika/)
 - [Сесия 6 – SoA и процедура](artefakti/s06-soa-procedura/)
+- [Сесия 8 – Идентичност и достъп](artefakti/s08-dostap/)
+- [Сесия 9 – Сегментация и филтрация](artefakti/s09-segmentaciya/)
 - [Финал](final/)

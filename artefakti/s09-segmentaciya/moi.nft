@@ -1,0 +1,51 @@
+#!/usr/sbin/nft -f
+# МИС, Час 9. Защитна стена на gw за BIOLAB
+# Изградена от скелета. Всяко правило идва от ред в matrica-potoci.csv.
+
+flush ruleset
+
+define MGMT = "enp0s3"      # интерфейсът, през който управлявам gw (ssh от лаптопа)
+define IF_HQ         = "v-hq"
+define IF_PLOVDIV    = "v-plovdiv"
+define IF_TROYAN     = "v-troyan"
+define IF_INET       = "v-inet"
+define NTP_SERVER       = 10.90.0.1
+define TRANSFER_STATION = 10.90.0.10
+define LAB_SERVER       = 10.92.0.10
+
+table inet firma {
+    chain input {
+        # трафик КЪМ самия gw
+        type filter hook input priority filter; policy drop;
+        # отговорите по вече разрешени връзки
+        ct state established,related accept
+        ct state invalid drop
+        iifname "lo" accept
+        # P11: ssh до gw само през интерфейса за управление
+        iifname $MGMT tcp dport 22 accept comment "управление на gw"
+        # P01: NTP сървърът е самият gw, затова правилото е тук, а не във forward
+        iifname { $IF_HQ, $IF_PLOVDIV, $IF_TROYAN } ip daddr $NTP_SERVER udp dport 123 accept comment "изискване 1: NTP от всички мрежи"
+        # P10: всичко друго към gw се логва и пада (policy drop)
+        counter log prefix "[BIOLAB-DROP] " comment "изискване 5: лог на отказите"
+    }
+
+    chain forward {
+        # трафик ПРЕЗ gw, между сегментите
+        type filter hook forward priority filter; policy drop;
+        ct state established,related accept
+        ct state invalid drop
+        # P02: единственият път до Lab Server
+        iifname $IF_HQ ip saddr $TRANSFER_STATION oifname $IF_TROYAN ip daddr $LAB_SERVER tcp dport 9999 accept comment "изискване 2: само Transfer Station"
+        # P04, P05: Пловдив и Троян, двете посоки, всички протоколи
+        iifname $IF_PLOVDIV oifname $IF_TROYAN counter log prefix "[BIOLAB-DROP] " drop comment "изискване 3: Пловдив към Троян"
+        iifname $IF_TROYAN oifname $IF_PLOVDIV counter log prefix "[BIOLAB-DROP] " drop comment "изискване 3: Троян към Пловдив"
+        # P06: лабораторията не започва връзки (отговорите минават от първия ред)
+        iifname $IF_TROYAN counter log prefix "[BIOLAB-DROP] " drop comment "изискване 4: нищо навън от Троян"
+        # P03, P08, P09: всичко останало се логва и пада (policy drop)
+        counter log prefix "[BIOLAB-DROP] " comment "изискване 5: лог на отказите"
+    }
+
+    chain output {
+        type filter hook output priority filter; policy accept;
+    }
+}
